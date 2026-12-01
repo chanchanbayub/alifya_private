@@ -90,7 +90,7 @@
 
 <!-- Modal -->
 <div class="modal fade" id="rincian" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-fullscreen">
+    <div class="modal-dialog modal-dialog-scrollable modal-fullscreen">
         <div class="modal-content">
             <div class="modal-header">
                 <h1 class="modal-title fs-5" id="exampleModalLabel">Rincian Penilaian APR</h1>
@@ -115,6 +115,19 @@
                     </tbody>
 
                 </table>
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Rekap Kinerja APR Selama Setahun</h5>
+
+                            <!-- Bar Chart -->
+                            <canvas id="barChart" style="max-height: 400px;"></canvas>
+
+                            <!-- End Bar CHart -->
+
+                        </div>
+                    </div>
+                </div>
             </div>
 
 
@@ -127,7 +140,9 @@
 </div>
 
 <!-- </div> -->
-
+<script src="/assets/vendor/chart.js/chart.umd.js"></script>
+<script src="/assets/vendor/echarts/echarts.min.js"></script>
+<script src="/assets/vendor/apexcharts/apexcharts.min.js"></script>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 <script>
     $(document).ready(function(e) {
@@ -219,6 +234,47 @@
                 tahun: tahun,
             },
             success: function(response) {
+
+                let date = new Date();
+
+                new Chart(document.querySelector('#barChart'), {
+                    type: 'bar',
+                    data: {
+                        labels: [
+                            'Januari',
+                            'Februari',
+                            'Maret',
+                            'April',
+                            'Mei',
+                            'Juni',
+                            'Juli',
+                            'Agustus',
+                            'September',
+                            'Oktober',
+                            'November',
+                            'Desember',
+                        ],
+                        datasets: [{
+                            label: `Rekap APR Tahun ${date.getFullYear()}`,
+                            data: [response.final_score_januari, response.final_score_februari, response.final_score_maret, response.final_score_april, response.final_score_mei, response.final_score_juni, response.final_score_juli, response.final_score_agustus, response.final_score_september, response.final_score_oktober, response.final_score_november, response.final_score_desember],
+                            backgroundColor: [
+                                'rgb(255, 99, 132)',
+                                'rgb(54, 162, 235)',
+                                'rgb(0, 255, 254)',
+                                'rgb(115, 255, 216)',
+                                'rgb(255, 227, 200)',
+                                'rgb(138, 43, 226)',
+                                'rgb(95, 158, 160)',
+                                'rgb(127, 255, 1)',
+                                'rgb(100, 149, 237)',
+                                'rgb(184, 134, 11)',
+                                'rgb(189, 183, 107)',
+                                'rgb(251, 140, 1)'
+                            ]
+                        }]
+                    },
+                });
+
                 let no = 1;
                 let rincian_table = ``;
                 rincian_table +=
@@ -274,5 +330,4 @@
         });
     });
 </script>
-
 <?= $this->endSection(); ?>

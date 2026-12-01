@@ -265,7 +265,6 @@ class RekapPerformanceController extends BaseController
             };
         }
 
-
         // Kreativitas
         $kuisioner_kreativitas = $this->kuisionerKreativitasModel->getKuisionerKreativitasData($kuisioner->pembimbing_id, $kuisioner->mitra_pengajar_id, $kuisioner->bulan, $kuisioner->tahun);
 
@@ -289,6 +288,548 @@ class RekapPerformanceController extends BaseController
 
         $rincian_progres_anak = $this->kuisionerProgressAnakModel->getJumlah($kuisioner->mitra_pengajar_id, $kuisioner->bulan, $kuisioner->tahun);
 
+        // Kuisoner Januari
+        $tahun_update = date('Y');
+        // dd($tahun_update);
+        $kuisioner_januari = $this->kuisionerModel->getRekapKuisionerPerbulanMitra($kuisioner->mitra_pengajar_id, "01", $tahun_update);
+
+        if ($kuisioner_januari != null) {
+            $kuisioner_kreativitas_sebelumnya = $this->kuisionerKreativitasModel->getKuisionerKreativitasNonPembimbing($kuisioner_januari->mitra_pengajar_id, "01", $tahun_update);
+
+            $bobot_kategori_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_januari->kategori_apr_id])->first();
+            $bobot_kategori_kreativitas_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_kreativitas_sebelumnya->kategori_apr_id])->first();
+
+            $kuisioner_administrasi_sebelumnya = intval($bobot_kategori_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_januari->administrasi) / 100;
+            $nilai_kuisioner_kreativitas_sebelumnya = intval($bobot_kategori_kreativitas_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_kreativitas_sebelumnya->kreativitas) / 100;
+
+            $bobot_jumlah_anak_sebelumnya =  $this->katagoriAprModel->where(["id" => 1])->first();
+
+            foreach ($perhitungan_murid as $jumlah_sebelumnya) {
+                if ($kuisioner_januari->jumlah_murid_aktif >= $jumlah_sebelumnya->nilai_awal && $kuisioner_januari->jumlah_murid_aktif <= $jumlah_sebelumnya->nilai_akhir) {
+                    $kuisioner_jumlah_murid_sebelumnya = intval($bobot_jumlah_anak_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $bobot_kehadiran_sebelumnya =  $this->katagoriAprModel->where(["id" => 4])->first();
+
+
+            foreach ($perhitungan_kehadiran as $jumlah_perhitungan_sebelumnya) {
+                // dd($kuisioner_januari->kehadiran);
+                if ($kuisioner_januari->kehadiran >= $jumlah_perhitungan_sebelumnya->nilai_awal && $kuisioner_januari->kehadiran <= $jumlah_perhitungan_sebelumnya->nilai_akhir) {
+                    $kehadiran_jumlah_sebelumnya = intval($bobot_kehadiran_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_perhitungan_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $rata_rata_progres_sebelumnya = $this->kuisionerProgressAnakModel->getRataRataData($kuisioner_januari->mitra_pengajar_id, "01", $tahun_update);
+
+            $jumlah_data_progress_sebelumnya = count($this->kuisionerProgressAnakModel->getJumlah($kuisioner_januari->mitra_pengajar_id, "01", $tahun_update));
+
+
+            $progres_anak_sebelumnya = intval($rata_rata_progres_sebelumnya->total_bobot) / intval($jumlah_data_progress_sebelumnya);
+            $bobot_progres_anak_sebelumnya = $this->katagoriAprModel->where(["id" => 5])->first();
+
+            $nilai_progress_anak_sebelumnya = ceil(intval($bobot_progres_anak_sebelumnya["bobot_nilai_apr"]) * intval($progres_anak_sebelumnya) / 100);
+
+            $final_score_januari = intval($kuisioner_jumlah_murid_sebelumnya) + intval($kuisioner_administrasi_sebelumnya) + intval($nilai_kuisioner_kreativitas_sebelumnya) + intval($kehadiran_jumlah_sebelumnya) + intval($nilai_progress_anak_sebelumnya);
+        } else {
+            $final_score_januari = 0;
+        }
+
+
+        // Kuisoner Februari
+        $kuisioner_februari = $this->kuisionerModel->getRekapKuisionerPerbulanMitra($kuisioner->mitra_pengajar_id, "02", $tahun_update);
+
+        if ($kuisioner_februari != null) {
+            $kuisioner_kreativitas_sebelumnya = $this->kuisionerKreativitasModel->getKuisionerKreativitasNonPembimbing($kuisioner_februari->mitra_pengajar_id, "02", $tahun_update);
+
+            $bobot_kategori_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_februari->kategori_apr_id])->first();
+            $bobot_kategori_kreativitas_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_kreativitas_sebelumnya->kategori_apr_id])->first();
+
+            $kuisioner_administrasi_sebelumnya = intval($bobot_kategori_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_februari->administrasi) / 100;
+            $nilai_kuisioner_kreativitas_sebelumnya = intval($bobot_kategori_kreativitas_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_kreativitas_sebelumnya->kreativitas) / 100;
+
+            $bobot_jumlah_anak_sebelumnya =  $this->katagoriAprModel->where(["id" => 1])->first();
+
+            foreach ($perhitungan_murid as $jumlah_sebelumnya) {
+                if ($kuisioner_februari->jumlah_murid_aktif >= $jumlah_sebelumnya->nilai_awal && $kuisioner_februari->jumlah_murid_aktif <= $jumlah_sebelumnya->nilai_akhir) {
+                    $kuisioner_jumlah_murid_sebelumnya = intval($bobot_jumlah_anak_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $bobot_kehadiran_sebelumnya =  $this->katagoriAprModel->where(["id" => 4])->first();
+
+
+            foreach ($perhitungan_kehadiran as $jumlah_perhitungan_sebelumnya) {
+                // dd($$kuisioner_februari->kehadiran);
+                if ($kuisioner_februari->kehadiran >= $jumlah_perhitungan_sebelumnya->nilai_awal && $kuisioner_februari->kehadiran <= $jumlah_perhitungan_sebelumnya->nilai_akhir) {
+                    $kehadiran_jumlah_sebelumnya = intval($bobot_kehadiran_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_perhitungan_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $rata_rata_progres_sebelumnya = $this->kuisionerProgressAnakModel->getRataRataData($kuisioner_februari->mitra_pengajar_id, "02", $tahun_update);
+
+            $jumlah_data_progress_sebelumnya = count($this->kuisionerProgressAnakModel->getJumlah($kuisioner_februari->mitra_pengajar_id, "02", $tahun_update));
+
+
+            $progres_anak_sebelumnya = intval($rata_rata_progres_sebelumnya->total_bobot) / intval($jumlah_data_progress_sebelumnya);
+            $bobot_progres_anak_sebelumnya = $this->katagoriAprModel->where(["id" => 5])->first();
+
+            $nilai_progress_anak_sebelumnya = ceil(intval($bobot_progres_anak_sebelumnya["bobot_nilai_apr"]) * intval($progres_anak_sebelumnya) / 100);
+
+            $final_score_februari = intval($kuisioner_jumlah_murid_sebelumnya) + intval($kuisioner_administrasi_sebelumnya) + intval($nilai_kuisioner_kreativitas_sebelumnya) + intval($kehadiran_jumlah_sebelumnya) + intval($nilai_progress_anak_sebelumnya);
+        } else {
+            $final_score_februari = 0;
+        }
+
+        // Kuisoner Maret
+        $kuisioner_maret = $this->kuisionerModel->getRekapKuisionerPerbulanMitra($kuisioner->mitra_pengajar_id, "03", $tahun_update);
+
+        if ($kuisioner_maret != null) {
+            $kuisioner_kreativitas_sebelumnya = $this->kuisionerKreativitasModel->getKuisionerKreativitasNonPembimbing($kuisioner_maret->mitra_pengajar_id, "03", $tahun_update);
+
+            $bobot_kategori_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_maret->kategori_apr_id])->first();
+            $bobot_kategori_kreativitas_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_kreativitas_sebelumnya->kategori_apr_id])->first();
+
+            $kuisioner_administrasi_sebelumnya = intval($bobot_kategori_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_maret->administrasi) / 100;
+            $nilai_kuisioner_kreativitas_sebelumnya = intval($bobot_kategori_kreativitas_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_kreativitas_sebelumnya->kreativitas) / 100;
+
+            $bobot_jumlah_anak_sebelumnya =  $this->katagoriAprModel->where(["id" => 1])->first();
+
+            foreach ($perhitungan_murid as $jumlah_sebelumnya) {
+                if ($kuisioner_maret->jumlah_murid_aktif >= $jumlah_sebelumnya->nilai_awal && $kuisioner_maret->jumlah_murid_aktif <= $jumlah_sebelumnya->nilai_akhir) {
+                    $kuisioner_jumlah_murid_sebelumnya = intval($bobot_jumlah_anak_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $bobot_kehadiran_sebelumnya =  $this->katagoriAprModel->where(["id" => 4])->first();
+
+
+            foreach ($perhitungan_kehadiran as $jumlah_perhitungan_sebelumnya) {
+                // dd($$kuisioner_maret->kehadiran);
+                if ($kuisioner_maret->kehadiran >= $jumlah_perhitungan_sebelumnya->nilai_awal && $kuisioner_maret->kehadiran <= $jumlah_perhitungan_sebelumnya->nilai_akhir) {
+                    $kehadiran_jumlah_sebelumnya = intval($bobot_kehadiran_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_perhitungan_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $rata_rata_progres_sebelumnya = $this->kuisionerProgressAnakModel->getRataRataData($kuisioner_maret->mitra_pengajar_id, "03", $tahun_update);
+
+            $jumlah_data_progress_sebelumnya = count($this->kuisionerProgressAnakModel->getJumlah($kuisioner_maret->mitra_pengajar_id, "03", $tahun_update));
+
+
+            $progres_anak_sebelumnya = intval($rata_rata_progres_sebelumnya->total_bobot) / intval($jumlah_data_progress_sebelumnya);
+            $bobot_progres_anak_sebelumnya = $this->katagoriAprModel->where(["id" => 5])->first();
+
+            $nilai_progress_anak_sebelumnya = ceil(intval($bobot_progres_anak_sebelumnya["bobot_nilai_apr"]) * intval($progres_anak_sebelumnya) / 100);
+
+            $final_score_maret = intval($kuisioner_jumlah_murid_sebelumnya) + intval($kuisioner_administrasi_sebelumnya) + intval($nilai_kuisioner_kreativitas_sebelumnya) + intval($kehadiran_jumlah_sebelumnya) + intval($nilai_progress_anak_sebelumnya);
+        } else {
+            $final_score_maret = 0;
+        }
+
+        // Kuisoner April
+        $kuisioner_april = $this->kuisionerModel->getRekapKuisionerPerbulanMitra($kuisioner->mitra_pengajar_id, "04", $tahun_update);
+
+        if ($kuisioner_april != null) {
+            $kuisioner_kreativitas_sebelumnya = $this->kuisionerKreativitasModel->getKuisionerKreativitasNonPembimbing($kuisioner_april->mitra_pengajar_id, "04", $tahun_update);
+
+            $bobot_kategori_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_april->kategori_apr_id])->first();
+            $bobot_kategori_kreativitas_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_kreativitas_sebelumnya->kategori_apr_id])->first();
+
+            $kuisioner_administrasi_sebelumnya = intval($bobot_kategori_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_april->administrasi) / 100;
+            $nilai_kuisioner_kreativitas_sebelumnya = intval($bobot_kategori_kreativitas_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_kreativitas_sebelumnya->kreativitas) / 100;
+
+            $bobot_jumlah_anak_sebelumnya =  $this->katagoriAprModel->where(["id" => 1])->first();
+
+            foreach ($perhitungan_murid as $jumlah_sebelumnya) {
+                if ($kuisioner_april->jumlah_murid_aktif >= $jumlah_sebelumnya->nilai_awal && $kuisioner_april->jumlah_murid_aktif <= $jumlah_sebelumnya->nilai_akhir) {
+                    $kuisioner_jumlah_murid_sebelumnya = intval($bobot_jumlah_anak_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $bobot_kehadiran_sebelumnya =  $this->katagoriAprModel->where(["id" => 4])->first();
+
+
+            foreach ($perhitungan_kehadiran as $jumlah_perhitungan_sebelumnya) {
+                // dd($$kuisioner_april->kehadiran);
+                if ($kuisioner_april->kehadiran >= $jumlah_perhitungan_sebelumnya->nilai_awal && $kuisioner_april->kehadiran <= $jumlah_perhitungan_sebelumnya->nilai_akhir) {
+                    $kehadiran_jumlah_sebelumnya = intval($bobot_kehadiran_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_perhitungan_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $rata_rata_progres_sebelumnya = $this->kuisionerProgressAnakModel->getRataRataData($kuisioner_april->mitra_pengajar_id, "04", $tahun_update);
+
+            $jumlah_data_progress_sebelumnya = count($this->kuisionerProgressAnakModel->getJumlah($kuisioner_april->mitra_pengajar_id, "04", $tahun_update));
+
+
+            $progres_anak_sebelumnya = intval($rata_rata_progres_sebelumnya->total_bobot) / intval($jumlah_data_progress_sebelumnya);
+            $bobot_progres_anak_sebelumnya = $this->katagoriAprModel->where(["id" => 5])->first();
+
+            $nilai_progress_anak_sebelumnya = ceil(intval($bobot_progres_anak_sebelumnya["bobot_nilai_apr"]) * intval($progres_anak_sebelumnya) / 100);
+
+            $final_score_april = intval($kuisioner_jumlah_murid_sebelumnya) + intval($kuisioner_administrasi_sebelumnya) + intval($nilai_kuisioner_kreativitas_sebelumnya) + intval($kehadiran_jumlah_sebelumnya) + intval($nilai_progress_anak_sebelumnya);
+        } else {
+            $final_score_april = 0;
+        }
+
+        // Kuisoner Mei
+        $kuisioner_mei = $this->kuisionerModel->getRekapKuisionerPerbulanMitra($kuisioner->mitra_pengajar_id, "05", $tahun_update);
+
+        if ($kuisioner_mei != null) {
+            $kuisioner_kreativitas_sebelumnya = $this->kuisionerKreativitasModel->getKuisionerKreativitasNonPembimbing($kuisioner_mei->mitra_pengajar_id, "05", $tahun_update);
+
+            $bobot_kategori_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_mei->kategori_apr_id])->first();
+            $bobot_kategori_kreativitas_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_kreativitas_sebelumnya->kategori_apr_id])->first();
+
+            $kuisioner_administrasi_sebelumnya = intval($bobot_kategori_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_mei->administrasi) / 100;
+            $nilai_kuisioner_kreativitas_sebelumnya = intval($bobot_kategori_kreativitas_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_kreativitas_sebelumnya->kreativitas) / 100;
+
+            $bobot_jumlah_anak_sebelumnya =  $this->katagoriAprModel->where(["id" => 1])->first();
+
+            foreach ($perhitungan_murid as $jumlah_sebelumnya) {
+                if ($kuisioner_mei->jumlah_murid_aktif >= $jumlah_sebelumnya->nilai_awal && $kuisioner_mei->jumlah_murid_aktif <= $jumlah_sebelumnya->nilai_akhir) {
+                    $kuisioner_jumlah_murid_sebelumnya = intval($bobot_jumlah_anak_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $bobot_kehadiran_sebelumnya =  $this->katagoriAprModel->where(["id" => 4])->first();
+
+
+            foreach ($perhitungan_kehadiran as $jumlah_perhitungan_sebelumnya) {
+                // dd($$kuisioner_mei->kehadiran);
+                if ($kuisioner_mei->kehadiran >= $jumlah_perhitungan_sebelumnya->nilai_awal && $kuisioner_mei->kehadiran <= $jumlah_perhitungan_sebelumnya->nilai_akhir) {
+                    $kehadiran_jumlah_sebelumnya = intval($bobot_kehadiran_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_perhitungan_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $rata_rata_progres_sebelumnya = $this->kuisionerProgressAnakModel->getRataRataData($kuisioner_mei->mitra_pengajar_id, "05", $tahun_update);
+
+            $jumlah_data_progress_sebelumnya = count($this->kuisionerProgressAnakModel->getJumlah($kuisioner_mei->mitra_pengajar_id, "05", $tahun_update));
+
+
+            $progres_anak_sebelumnya = intval($rata_rata_progres_sebelumnya->total_bobot) / intval($jumlah_data_progress_sebelumnya);
+            $bobot_progres_anak_sebelumnya = $this->katagoriAprModel->where(["id" => 5])->first();
+
+            $nilai_progress_anak_sebelumnya = ceil(intval($bobot_progres_anak_sebelumnya["bobot_nilai_apr"]) * intval($progres_anak_sebelumnya) / 100);
+
+            $final_score_mei = intval($kuisioner_jumlah_murid_sebelumnya) + intval($kuisioner_administrasi_sebelumnya) + intval($nilai_kuisioner_kreativitas_sebelumnya) + intval($kehadiran_jumlah_sebelumnya) + intval($nilai_progress_anak_sebelumnya);
+        } else {
+            $final_score_mei = 0;
+        }
+
+        // Kuisoner Juni
+        $kuisioner_juni = $this->kuisionerModel->getRekapKuisionerPerbulanMitra($kuisioner->mitra_pengajar_id, "06", $tahun_update);
+
+        if ($kuisioner_juni != null) {
+            $kuisioner_kreativitas_sebelumnya = $this->kuisionerKreativitasModel->getKuisionerKreativitasNonPembimbing($kuisioner_juni->mitra_pengajar_id, "06", $tahun_update);
+
+            $bobot_kategori_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_juni->kategori_apr_id])->first();
+            $bobot_kategori_kreativitas_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_kreativitas_sebelumnya->kategori_apr_id])->first();
+
+            $kuisioner_administrasi_sebelumnya = intval($bobot_kategori_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_juni->administrasi) / 100;
+            $nilai_kuisioner_kreativitas_sebelumnya = intval($bobot_kategori_kreativitas_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_kreativitas_sebelumnya->kreativitas) / 100;
+
+            $bobot_jumlah_anak_sebelumnya =  $this->katagoriAprModel->where(["id" => 1])->first();
+
+            foreach ($perhitungan_murid as $jumlah_sebelumnya) {
+                if ($kuisioner_juni->jumlah_murid_aktif >= $jumlah_sebelumnya->nilai_awal && $kuisioner_juni->jumlah_murid_aktif <= $jumlah_sebelumnya->nilai_akhir) {
+                    $kuisioner_jumlah_murid_sebelumnya = intval($bobot_jumlah_anak_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $bobot_kehadiran_sebelumnya =  $this->katagoriAprModel->where(["id" => 4])->first();
+
+
+            foreach ($perhitungan_kehadiran as $jumlah_perhitungan_sebelumnya) {
+                // dd($$kuisioner_juni->kehadiran);
+                if ($kuisioner_juni->kehadiran >= $jumlah_perhitungan_sebelumnya->nilai_awal && $kuisioner_juni->kehadiran <= $jumlah_perhitungan_sebelumnya->nilai_akhir) {
+                    $kehadiran_jumlah_sebelumnya = intval($bobot_kehadiran_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_perhitungan_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $rata_rata_progres_sebelumnya = $this->kuisionerProgressAnakModel->getRataRataData($kuisioner_juni->mitra_pengajar_id, "06", $tahun_update);
+
+            $jumlah_data_progress_sebelumnya = count($this->kuisionerProgressAnakModel->getJumlah($kuisioner_juni->mitra_pengajar_id, "06", $tahun_update));
+
+
+            $progres_anak_sebelumnya = intval($rata_rata_progres_sebelumnya->total_bobot) / intval($jumlah_data_progress_sebelumnya);
+            $bobot_progres_anak_sebelumnya = $this->katagoriAprModel->where(["id" => 5])->first();
+
+            $nilai_progress_anak_sebelumnya = ceil(intval($bobot_progres_anak_sebelumnya["bobot_nilai_apr"]) * intval($progres_anak_sebelumnya) / 100);
+
+            $final_score_juni = intval($kuisioner_jumlah_murid_sebelumnya) + intval($kuisioner_administrasi_sebelumnya) + intval($nilai_kuisioner_kreativitas_sebelumnya) + intval($kehadiran_jumlah_sebelumnya) + intval($nilai_progress_anak_sebelumnya);
+        } else {
+            $final_score_juni = 0;
+        }
+
+        // Kuisoner juli
+        $kuisioner_juli = $this->kuisionerModel->getRekapKuisionerPerbulanMitra($kuisioner->mitra_pengajar_id, "07", $tahun_update);
+
+        if ($kuisioner_juli != null) {
+            $kuisioner_kreativitas_sebelumnya = $this->kuisionerKreativitasModel->getKuisionerKreativitasNonPembimbing($kuisioner_juli->mitra_pengajar_id, "07", $tahun_update);
+
+            $bobot_kategori_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_juli->kategori_apr_id])->first();
+            $bobot_kategori_kreativitas_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_kreativitas_sebelumnya->kategori_apr_id])->first();
+
+            $kuisioner_administrasi_sebelumnya = intval($bobot_kategori_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_juli->administrasi) / 100;
+            $nilai_kuisioner_kreativitas_sebelumnya = intval($bobot_kategori_kreativitas_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_kreativitas_sebelumnya->kreativitas) / 100;
+
+            $bobot_jumlah_anak_sebelumnya =  $this->katagoriAprModel->where(["id" => 1])->first();
+
+            foreach ($perhitungan_murid as $jumlah_sebelumnya) {
+                if ($kuisioner_juli->jumlah_murid_aktif >= $jumlah_sebelumnya->nilai_awal && $kuisioner_juli->jumlah_murid_aktif <= $jumlah_sebelumnya->nilai_akhir) {
+                    $kuisioner_jumlah_murid_sebelumnya = intval($bobot_jumlah_anak_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $bobot_kehadiran_sebelumnya =  $this->katagoriAprModel->where(["id" => 4])->first();
+
+
+            foreach ($perhitungan_kehadiran as $jumlah_perhitungan_sebelumnya) {
+                // dd($$kuisioner_juli->kehadiran);
+                if ($kuisioner_juli->kehadiran >= $jumlah_perhitungan_sebelumnya->nilai_awal && $kuisioner_juli->kehadiran <= $jumlah_perhitungan_sebelumnya->nilai_akhir) {
+                    $kehadiran_jumlah_sebelumnya = intval($bobot_kehadiran_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_perhitungan_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $rata_rata_progres_sebelumnya = $this->kuisionerProgressAnakModel->getRataRataData($kuisioner_juli->mitra_pengajar_id, "07", $tahun_update);
+
+            $jumlah_data_progress_sebelumnya = count($this->kuisionerProgressAnakModel->getJumlah($kuisioner_juli->mitra_pengajar_id, "07", $tahun_update));
+
+
+            $progres_anak_sebelumnya = intval($rata_rata_progres_sebelumnya->total_bobot) / intval($jumlah_data_progress_sebelumnya);
+            $bobot_progres_anak_sebelumnya = $this->katagoriAprModel->where(["id" => 5])->first();
+
+            $nilai_progress_anak_sebelumnya = ceil(intval($bobot_progres_anak_sebelumnya["bobot_nilai_apr"]) * intval($progres_anak_sebelumnya) / 100);
+
+            $final_score_juli = intval($kuisioner_jumlah_murid_sebelumnya) + intval($kuisioner_administrasi_sebelumnya) + intval($nilai_kuisioner_kreativitas_sebelumnya) + intval($kehadiran_jumlah_sebelumnya) + intval($nilai_progress_anak_sebelumnya);
+        } else {
+            $final_score_juli = 0;
+        }
+
+        // Kuisoner agustus
+        $kuisioner_agustus = $this->kuisionerModel->getRekapKuisionerPerbulanMitra($kuisioner->mitra_pengajar_id, "08", $tahun_update);
+
+        if ($kuisioner_agustus != null) {
+            $kuisioner_kreativitas_sebelumnya = $this->kuisionerKreativitasModel->getKuisionerKreativitasNonPembimbing($kuisioner_agustus->mitra_pengajar_id, "08", $tahun_update);
+
+            $bobot_kategori_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_agustus->kategori_apr_id])->first();
+            $bobot_kategori_kreativitas_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_kreativitas_sebelumnya->kategori_apr_id])->first();
+
+            $kuisioner_administrasi_sebelumnya = intval($bobot_kategori_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_agustus->administrasi) / 100;
+            $nilai_kuisioner_kreativitas_sebelumnya = intval($bobot_kategori_kreativitas_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_kreativitas_sebelumnya->kreativitas) / 100;
+
+            $bobot_jumlah_anak_sebelumnya =  $this->katagoriAprModel->where(["id" => 1])->first();
+
+            foreach ($perhitungan_murid as $jumlah_sebelumnya) {
+                if ($kuisioner_agustus->jumlah_murid_aktif >= $jumlah_sebelumnya->nilai_awal && $kuisioner_agustus->jumlah_murid_aktif <= $jumlah_sebelumnya->nilai_akhir) {
+                    $kuisioner_jumlah_murid_sebelumnya = intval($bobot_jumlah_anak_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $bobot_kehadiran_sebelumnya =  $this->katagoriAprModel->where(["id" => 4])->first();
+
+
+            foreach ($perhitungan_kehadiran as $jumlah_perhitungan_sebelumnya) {
+                // dd($$kuisioner_agustus->kehadiran);
+                if ($kuisioner_agustus->kehadiran >= $jumlah_perhitungan_sebelumnya->nilai_awal && $kuisioner_agustus->kehadiran <= $jumlah_perhitungan_sebelumnya->nilai_akhir) {
+                    $kehadiran_jumlah_sebelumnya = intval($bobot_kehadiran_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_perhitungan_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $rata_rata_progres_sebelumnya = $this->kuisionerProgressAnakModel->getRataRataData($kuisioner_agustus->mitra_pengajar_id, "08", $tahun_update);
+
+            $jumlah_data_progress_sebelumnya = count($this->kuisionerProgressAnakModel->getJumlah($kuisioner_agustus->mitra_pengajar_id, "08", $tahun_update));
+
+
+            $progres_anak_sebelumnya = intval($rata_rata_progres_sebelumnya->total_bobot) / intval($jumlah_data_progress_sebelumnya);
+            $bobot_progres_anak_sebelumnya = $this->katagoriAprModel->where(["id" => 5])->first();
+
+            $nilai_progress_anak_sebelumnya = ceil(intval($bobot_progres_anak_sebelumnya["bobot_nilai_apr"]) * intval($progres_anak_sebelumnya) / 100);
+
+            $final_score_agustus = intval($kuisioner_jumlah_murid_sebelumnya) + intval($kuisioner_administrasi_sebelumnya) + intval($nilai_kuisioner_kreativitas_sebelumnya) + intval($kehadiran_jumlah_sebelumnya) + intval($nilai_progress_anak_sebelumnya);
+        } else {
+            $final_score_agustus = 0;
+        }
+
+        // Kuisoner september
+        $kuisioner_september = $this->kuisionerModel->getRekapKuisionerPerbulanMitra($kuisioner->mitra_pengajar_id, "09", $tahun_update);
+
+        if ($kuisioner_september != null) {
+            $kuisioner_kreativitas_sebelumnya = $this->kuisionerKreativitasModel->getKuisionerKreativitasNonPembimbing($kuisioner_september->mitra_pengajar_id, "09", $tahun_update);
+
+            $bobot_kategori_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_september->kategori_apr_id])->first();
+            $bobot_kategori_kreativitas_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_kreativitas_sebelumnya->kategori_apr_id])->first();
+
+            $kuisioner_administrasi_sebelumnya = intval($bobot_kategori_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_september->administrasi) / 100;
+            $nilai_kuisioner_kreativitas_sebelumnya = intval($bobot_kategori_kreativitas_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_kreativitas_sebelumnya->kreativitas) / 100;
+
+            $bobot_jumlah_anak_sebelumnya =  $this->katagoriAprModel->where(["id" => 1])->first();
+
+            foreach ($perhitungan_murid as $jumlah_sebelumnya) {
+                if ($kuisioner_september->jumlah_murid_aktif >= $jumlah_sebelumnya->nilai_awal && $kuisioner_september->jumlah_murid_aktif <= $jumlah_sebelumnya->nilai_akhir) {
+                    $kuisioner_jumlah_murid_sebelumnya = intval($bobot_jumlah_anak_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $bobot_kehadiran_sebelumnya =  $this->katagoriAprModel->where(["id" => 4])->first();
+
+
+            foreach ($perhitungan_kehadiran as $jumlah_perhitungan_sebelumnya) {
+                // dd($$kuisioner_september->kehadiran);
+                if ($kuisioner_september->kehadiran >= $jumlah_perhitungan_sebelumnya->nilai_awal && $kuisioner_september->kehadiran <= $jumlah_perhitungan_sebelumnya->nilai_akhir) {
+                    $kehadiran_jumlah_sebelumnya = intval($bobot_kehadiran_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_perhitungan_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $rata_rata_progres_sebelumnya = $this->kuisionerProgressAnakModel->getRataRataData($kuisioner_september->mitra_pengajar_id, "09", $tahun_update);
+
+            $jumlah_data_progress_sebelumnya = count($this->kuisionerProgressAnakModel->getJumlah($kuisioner_september->mitra_pengajar_id, "09", $tahun_update));
+
+
+            $progres_anak_sebelumnya = intval($rata_rata_progres_sebelumnya->total_bobot) / intval($jumlah_data_progress_sebelumnya);
+            $bobot_progres_anak_sebelumnya = $this->katagoriAprModel->where(["id" => 5])->first();
+
+            $nilai_progress_anak_sebelumnya = ceil(intval($bobot_progres_anak_sebelumnya["bobot_nilai_apr"]) * intval($progres_anak_sebelumnya) / 100);
+
+            $final_score_september = intval($kuisioner_jumlah_murid_sebelumnya) + intval($kuisioner_administrasi_sebelumnya) + intval($nilai_kuisioner_kreativitas_sebelumnya) + intval($kehadiran_jumlah_sebelumnya) + intval($nilai_progress_anak_sebelumnya);
+        } else {
+            $final_score_september = 0;
+        }
+
+        // Kuisoner oktober
+        $kuisioner_oktober = $this->kuisionerModel->getRekapKuisionerPerbulanMitra($kuisioner->mitra_pengajar_id, "10", $tahun_update);
+
+        if ($kuisioner_oktober != null) {
+            $kuisioner_kreativitas_sebelumnya = $this->kuisionerKreativitasModel->getKuisionerKreativitasNonPembimbing($kuisioner_oktober->mitra_pengajar_id, "10", $tahun_update);
+
+            $bobot_kategori_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_oktober->kategori_apr_id])->first();
+            $bobot_kategori_kreativitas_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_kreativitas_sebelumnya->kategori_apr_id])->first();
+
+            $kuisioner_administrasi_sebelumnya = intval($bobot_kategori_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_oktober->administrasi) / 100;
+            $nilai_kuisioner_kreativitas_sebelumnya = intval($bobot_kategori_kreativitas_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_kreativitas_sebelumnya->kreativitas) / 100;
+
+            $bobot_jumlah_anak_sebelumnya =  $this->katagoriAprModel->where(["id" => 1])->first();
+
+            foreach ($perhitungan_murid as $jumlah_sebelumnya) {
+                if ($kuisioner_oktober->jumlah_murid_aktif >= $jumlah_sebelumnya->nilai_awal && $kuisioner_oktober->jumlah_murid_aktif <= $jumlah_sebelumnya->nilai_akhir) {
+                    $kuisioner_jumlah_murid_sebelumnya = intval($bobot_jumlah_anak_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $bobot_kehadiran_sebelumnya =  $this->katagoriAprModel->where(["id" => 4])->first();
+
+
+            foreach ($perhitungan_kehadiran as $jumlah_perhitungan_sebelumnya) {
+                // dd($$kuisioner_oktober->kehadiran);
+                if ($kuisioner_oktober->kehadiran >= $jumlah_perhitungan_sebelumnya->nilai_awal && $kuisioner_oktober->kehadiran <= $jumlah_perhitungan_sebelumnya->nilai_akhir) {
+                    $kehadiran_jumlah_sebelumnya = intval($bobot_kehadiran_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_perhitungan_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $rata_rata_progres_sebelumnya = $this->kuisionerProgressAnakModel->getRataRataData($kuisioner_oktober->mitra_pengajar_id, "10", $tahun_update);
+
+            $jumlah_data_progress_sebelumnya = count($this->kuisionerProgressAnakModel->getJumlah($kuisioner_oktober->mitra_pengajar_id, "10", $tahun_update));
+
+
+            $progres_anak_sebelumnya = intval($rata_rata_progres_sebelumnya->total_bobot) / intval($jumlah_data_progress_sebelumnya);
+            $bobot_progres_anak_sebelumnya = $this->katagoriAprModel->where(["id" => 5])->first();
+
+            $nilai_progress_anak_sebelumnya = ceil(intval($bobot_progres_anak_sebelumnya["bobot_nilai_apr"]) * intval($progres_anak_sebelumnya) / 100);
+
+            $final_score_oktober = intval($kuisioner_jumlah_murid_sebelumnya) + intval($kuisioner_administrasi_sebelumnya) + intval($nilai_kuisioner_kreativitas_sebelumnya) + intval($kehadiran_jumlah_sebelumnya) + intval($nilai_progress_anak_sebelumnya);
+        } else {
+            $final_score_oktober = 0;
+        }
+
+        // Kuisoner november
+        $kuisioner_november = $this->kuisionerModel->getRekapKuisionerPerbulanMitra($kuisioner->mitra_pengajar_id, "11", $tahun_update);
+
+        if ($kuisioner_november != null) {
+            $kuisioner_kreativitas_sebelumnya = $this->kuisionerKreativitasModel->getKuisionerKreativitasNonPembimbing($kuisioner_november->mitra_pengajar_id, "11", $tahun_update);
+
+            $bobot_kategori_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_november->kategori_apr_id])->first();
+            $bobot_kategori_kreativitas_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_kreativitas_sebelumnya->kategori_apr_id])->first();
+
+            $kuisioner_administrasi_sebelumnya = intval($bobot_kategori_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_november->administrasi) / 100;
+            $nilai_kuisioner_kreativitas_sebelumnya = intval($bobot_kategori_kreativitas_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_kreativitas_sebelumnya->kreativitas) / 100;
+
+            $bobot_jumlah_anak_sebelumnya =  $this->katagoriAprModel->where(["id" => 1])->first();
+
+            foreach ($perhitungan_murid as $jumlah_sebelumnya) {
+                if ($kuisioner_november->jumlah_murid_aktif >= $jumlah_sebelumnya->nilai_awal && $kuisioner_november->jumlah_murid_aktif <= $jumlah_sebelumnya->nilai_akhir) {
+                    $kuisioner_jumlah_murid_sebelumnya = intval($bobot_jumlah_anak_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $bobot_kehadiran_sebelumnya =  $this->katagoriAprModel->where(["id" => 4])->first();
+
+
+            foreach ($perhitungan_kehadiran as $jumlah_perhitungan_sebelumnya) {
+                // dd($$kuisioner_november->kehadiran);
+                if ($kuisioner_november->kehadiran >= $jumlah_perhitungan_sebelumnya->nilai_awal && $kuisioner_november->kehadiran <= $jumlah_perhitungan_sebelumnya->nilai_akhir) {
+                    $kehadiran_jumlah_sebelumnya = intval($bobot_kehadiran_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_perhitungan_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $rata_rata_progres_sebelumnya = $this->kuisionerProgressAnakModel->getRataRataData($kuisioner_november->mitra_pengajar_id, "11", $tahun_update);
+
+            $jumlah_data_progress_sebelumnya = count($this->kuisionerProgressAnakModel->getJumlah($kuisioner_november->mitra_pengajar_id, "11", $tahun_update));
+
+
+            $progres_anak_sebelumnya = intval($rata_rata_progres_sebelumnya->total_bobot) / intval($jumlah_data_progress_sebelumnya);
+            $bobot_progres_anak_sebelumnya = $this->katagoriAprModel->where(["id" => 5])->first();
+
+            $nilai_progress_anak_sebelumnya = ceil(intval($bobot_progres_anak_sebelumnya["bobot_nilai_apr"]) * intval($progres_anak_sebelumnya) / 100);
+
+            $final_score_november = intval($kuisioner_jumlah_murid_sebelumnya) + intval($kuisioner_administrasi_sebelumnya) + intval($nilai_kuisioner_kreativitas_sebelumnya) + intval($kehadiran_jumlah_sebelumnya) + intval($nilai_progress_anak_sebelumnya);
+        } else {
+            $final_score_november = 0;
+        }
+
+        // Kuisoner desember
+        $kuisioner_desember = $this->kuisionerModel->getRekapKuisionerPerbulanMitra($kuisioner->mitra_pengajar_id, "12", $tahun_update);
+
+        if ($kuisioner_desember != null) {
+            $kuisioner_kreativitas_sebelumnya = $this->kuisionerKreativitasModel->getKuisionerKreativitasNonPembimbing($kuisioner_desember->mitra_pengajar_id, "12", $tahun_update);
+
+            $bobot_kategori_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_desember->kategori_apr_id])->first();
+            $bobot_kategori_kreativitas_sebelumnya = $this->katagoriAprModel->where(["id" => $kuisioner_kreativitas_sebelumnya->kategori_apr_id])->first();
+
+            $kuisioner_administrasi_sebelumnya = intval($bobot_kategori_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_desember->administrasi) / 100;
+            $nilai_kuisioner_kreativitas_sebelumnya = intval($bobot_kategori_kreativitas_sebelumnya["bobot_nilai_apr"]) * intval($kuisioner_kreativitas_sebelumnya->kreativitas) / 100;
+
+            $bobot_jumlah_anak_sebelumnya =  $this->katagoriAprModel->where(["id" => 1])->first();
+
+            foreach ($perhitungan_murid as $jumlah_sebelumnya) {
+                if ($kuisioner_desember->jumlah_murid_aktif >= $jumlah_sebelumnya->nilai_awal && $kuisioner_desember->jumlah_murid_aktif <= $jumlah_sebelumnya->nilai_akhir) {
+                    $kuisioner_jumlah_murid_sebelumnya = intval($bobot_jumlah_anak_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $bobot_kehadiran_sebelumnya =  $this->katagoriAprModel->where(["id" => 4])->first();
+
+
+            foreach ($perhitungan_kehadiran as $jumlah_perhitungan_sebelumnya) {
+                // dd($$kuisioner_desember->kehadiran);
+                if ($kuisioner_desember->kehadiran >= $jumlah_perhitungan_sebelumnya->nilai_awal && $kuisioner_desember->kehadiran <= $jumlah_perhitungan_sebelumnya->nilai_akhir) {
+                    $kehadiran_jumlah_sebelumnya = intval($bobot_kehadiran_sebelumnya["bobot_nilai_apr"]) * intval($jumlah_perhitungan_sebelumnya->bobot) / 100;
+                };
+            }
+
+            $rata_rata_progres_sebelumnya = $this->kuisionerProgressAnakModel->getRataRataData($kuisioner_desember->mitra_pengajar_id, "12", $tahun_update);
+
+            $jumlah_data_progress_sebelumnya = count($this->kuisionerProgressAnakModel->getJumlah($kuisioner_desember->mitra_pengajar_id, "12", $tahun_update));
+
+
+            $progres_anak_sebelumnya = intval($rata_rata_progres_sebelumnya->total_bobot) / intval($jumlah_data_progress_sebelumnya);
+            $bobot_progres_anak_sebelumnya = $this->katagoriAprModel->where(["id" => 5])->first();
+
+            $nilai_progress_anak_sebelumnya = ceil(intval($bobot_progres_anak_sebelumnya["bobot_nilai_apr"]) * intval($progres_anak_sebelumnya) / 100);
+
+            $final_score_desember = intval($kuisioner_jumlah_murid_sebelumnya) + intval($kuisioner_administrasi_sebelumnya) + intval($nilai_kuisioner_kreativitas_sebelumnya) + intval($kehadiran_jumlah_sebelumnya) + intval($nilai_progress_anak_sebelumnya);
+        } else {
+            $final_score_desember = 0;
+        }
 
 
         $alert = [
@@ -304,7 +845,7 @@ class RekapPerformanceController extends BaseController
             'skala_nilai_administrasi' => $kuisioner->nilai,
             'skala_nilai_administrasi_bobot' => $kuisioner->administrasi,
 
-            // Administrasi
+            // Kreativitas
             'kreativitas' => $kuisioner_kreativitas->keterangan,
             'skala_nilai_kreativitas' => $kuisioner_kreativitas->nilai,
             'skala_nilai_kreativitas_bobot' => $kuisioner_kreativitas->kreativitas,
@@ -327,7 +868,20 @@ class RekapPerformanceController extends BaseController
             'kuisioner_kreativitas' => $kuisioner_kreativitas,
             'nilai_progres_anak' => ceil($nilai_progress_anak),
             'progres_data' => $progres_anak,
-            'rincian_progres_anak' => $rincian_progres_anak
+            'rincian_progres_anak' => $rincian_progres_anak,
+
+            'final_score_januari' => $final_score_januari,
+            'final_score_februari' => $final_score_februari,
+            'final_score_maret' => $final_score_maret,
+            'final_score_april' => $final_score_april,
+            'final_score_mei' => $final_score_mei,
+            'final_score_juni' => $final_score_juni,
+            'final_score_juli' => $final_score_juli,
+            'final_score_agustus' => $final_score_agustus,
+            'final_score_september' => $final_score_september,
+            'final_score_oktober' => $final_score_oktober,
+            'final_score_november' => $final_score_november,
+            'final_score_desember' => $final_score_desember,
 
         ];
 
