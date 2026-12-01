@@ -288,9 +288,11 @@ class RekapPerformanceController extends BaseController
 
         $rincian_progres_anak = $this->kuisionerProgressAnakModel->getJumlah($kuisioner->mitra_pengajar_id, $kuisioner->bulan, $kuisioner->tahun);
 
-        // Kuisoner Januari
         $tahun_update = date('Y');
-        // dd($tahun_update);
+
+        // // Kuisoner Januari
+
+        // // dd($tahun_update);
         $kuisioner_januari = $this->kuisionerModel->getRekapKuisionerPerbulanMitra($kuisioner->mitra_pengajar_id, "01", $tahun_update);
 
         if ($kuisioner_januari != null) {

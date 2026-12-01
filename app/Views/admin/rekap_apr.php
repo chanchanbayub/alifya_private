@@ -237,7 +237,60 @@
 
                 let date = new Date();
 
-                new Chart(document.querySelector('#barChart'), {
+                // var grapharea = document.getElementById('barChart');
+                // // grapharea.destroy();
+
+                // var myChart = new Chart(grapharea, {
+                //     type: 'bar',
+                //     data: {
+                //         labels: [
+                //             'Januari',
+                //             'Februari',
+                //             'Maret',
+                //             'April',
+                //             'Mei',
+                //             'Juni',
+                //             'Juli',
+                //             'Agustus',
+                //             'September',
+                //             'Oktober',
+                //             'November',
+                //             'Desember',
+                //         ],
+                //         datasets: [{
+                //             label: `Rekap APR Tahun ${date.getFullYear()}`,
+                //             data: [response.final_score_januari, response.final_score_februari, response.final_score_maret, response.final_score_april, response.final_score_mei, response.final_score_juni, response.final_score_juli, response.final_score_agustus, response.final_score_september, response.final_score_oktober, response.final_score_november, response.final_score_desember],
+                //             backgroundColor: [
+                //                 'rgb(255, 99, 132)',
+                //                 'rgb(54, 162, 235)',
+                //                 'rgb(0, 255, 254)',
+                //                 'rgb(115, 255, 216)',
+                //                 'rgb(255, 227, 200)',
+                //                 'rgb(138, 43, 226)',
+                //                 'rgb(95, 158, 160)',
+                //                 'rgb(127, 255, 1)',
+                //                 'rgb(100, 149, 237)',
+                //                 'rgb(184, 134, 11)',
+                //                 'rgb(189, 183, 107)',
+                //                 'rgb(251, 140, 1)'
+                //             ]
+                //         }]
+                //     },
+
+                // });
+                // myChart.destroy();
+
+                var grapharea = document.getElementById('barChart');
+
+                // Destroy chart sebelumnya jika sudah ada
+                var existingChart = Chart.getChart(grapharea);
+
+                if (existingChart) {
+                    existingChart.destroy();
+                }
+
+                // Membuat chart baru
+                var myChart = new Chart(grapharea, {
                     type: 'bar',
                     data: {
                         labels: [
@@ -256,7 +309,20 @@
                         ],
                         datasets: [{
                             label: `Rekap APR Tahun ${date.getFullYear()}`,
-                            data: [response.final_score_januari, response.final_score_februari, response.final_score_maret, response.final_score_april, response.final_score_mei, response.final_score_juni, response.final_score_juli, response.final_score_agustus, response.final_score_september, response.final_score_oktober, response.final_score_november, response.final_score_desember],
+                            data: [
+                                response.final_score_januari ?? 0,
+                                response.final_score_februari ?? 0,
+                                response.final_score_maret ?? 0,
+                                response.final_score_april ?? 0,
+                                response.final_score_mei ?? 0,
+                                response.final_score_juni ?? 0,
+                                response.final_score_juli ?? 0,
+                                response.final_score_agustus ?? 0,
+                                response.final_score_september ?? 0,
+                                response.final_score_oktober ?? 0,
+                                response.final_score_november ?? 0,
+                                response.final_score_desember ?? 0
+                            ],
                             backgroundColor: [
                                 'rgb(255, 99, 132)',
                                 'rgb(54, 162, 235)',
@@ -272,8 +338,98 @@
                                 'rgb(251, 140, 1)'
                             ]
                         }]
-                    },
+                    }
                 });
+
+
+
+                // const date = new Date();
+                // const currentYear = date.getFullYear();
+
+                // const ctx = document.querySelector('#barChart');
+                // ctx.destroy();
+
+                // new Chart(ctx, {
+                //     type: 'bar',
+                //     data: {
+                //         labels: [
+                //             'Januari',
+                //             'Februari',
+                //             'Maret',
+                //             'April',
+                //             'Mei',
+                //             'Juni',
+                //             'Juli',
+                //             'Agustus',
+                //             'September',
+                //             'Oktober',
+                //             'November',
+                //             'Desember'
+                //         ],
+                //         datasets: [{
+                //             label: `Rekap APR Tahun ${currentYear}`,
+                //             data: [
+                //                 response.final_score_januari ?? 0,
+                //                 response.final_score_februari ?? 0,
+                //                 response.final_score_maret ?? 0,
+                //                 response.final_score_april ?? 0,
+                //                 response.final_score_mei ?? 0,
+                //                 response.final_score_juni ?? 0,
+                //                 response.final_score_juli ?? 0,
+                //                 response.final_score_agustus ?? 0,
+                //                 response.final_score_september ?? 0,
+                //                 response.final_score_oktober ?? 0,
+                //                 response.final_score_november ?? 0,
+                //                 response.final_score_desember ?? 0
+                //             ],
+                //             backgroundColor: [
+                //                 'rgb(255, 99, 132)',
+                //                 'rgb(54, 162, 235)',
+                //                 'rgb(0, 255, 254)',
+                //                 'rgb(115, 255, 216)',
+                //                 'rgb(255, 227, 200)',
+                //                 'rgb(138, 43, 226)',
+                //                 'rgb(95, 158, 160)',
+                //                 'rgb(127, 255, 1)',
+                //                 'rgb(100, 149, 237)',
+                //                 'rgb(184, 134, 11)',
+                //                 'rgb(189, 183, 107)',
+                //                 'rgb(251, 140, 1)'
+                //             ],
+                //             borderWidth: 1,
+                //             borderRadius: 5,
+                //             borderSkipped: false
+                //         }]
+                //     },
+                //     options: {
+                //         responsive: true,
+                //         maintainAspectRatio: false,
+                //         plugins: {
+                //             legend: {
+                //                 display: true,
+                //                 position: 'top'
+                //             },
+                //             tooltip: {
+                //                 enabled: true
+                //             }
+                //         },
+                //         scales: {
+                //             y: {
+                //                 beginAtZero: true,
+                //                 title: {
+                //                     display: true,
+                //                     text: 'Final Score'
+                //                 }
+                //             },
+                //             x: {
+                //                 title: {
+                //                     display: true,
+                //                     text: 'Bulan'
+                //                 }
+                //             }
+                //         }
+                //     }
+                // });
 
                 let no = 1;
                 let rincian_table = ``;
