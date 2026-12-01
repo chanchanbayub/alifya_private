@@ -165,7 +165,7 @@
                     $('.search').prop('disabled', true);
                 },
                 success: function(response) {
-                    $('.search').html('<i class="bi bi-search"></i> Cek Invoice');
+                    $('.search').html('<i class="bi bi-search"></i> Cek Penilaian');
                     $('.search').prop('disabled', false);
                     if (response.error) {
                         if (response.error.bulan) {
