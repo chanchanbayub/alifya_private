@@ -66,6 +66,8 @@ class InvoicePesertaController extends BaseController
 
                 $peserta_didik = [];
 
+                $kode_unit = 1;
+
                 foreach ($peserta_ahl as $data) {
 
                     $lain_lain = $this->lainLainPesertaAhlModel->where(["peserta_didik_ahl_id" => $data->id])->where(["bulan" => $inputan_bulan])->where(["tahun" => $inputan_tahun])->get()->getRowObject();
