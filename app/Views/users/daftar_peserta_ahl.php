@@ -260,10 +260,10 @@
 
                         <div class="control-group">
                             <label for="program_belajar_ahl_id">Program Belajar :</label>
-                            <select name="program_belajar_ahl_id" id="program_belajar_ahl_id" class="form-control">
+                            <select name="program_belajar_ahl_id" id="program_belajar_ahl_id" class="form-control" style="text-transform: capitalize;">
                                 <option value="">--Silahkan Pilih</option>
                                 <?php foreach ($program_ahl as $program_ahl) : ?>
-                                    <option value="<?= $program_ahl->id ?>"><?= $program_ahl->nama_program ?> (<?= $program_ahl->usia_anak ?>)</option>
+                                    <option value="<?= $program_ahl->id ?>"><?= $program_ahl->nama_program ?> </option>
                                 <?php endforeach; ?>
 
                             </select>
@@ -272,10 +272,10 @@
 
                         <div class="control-group">
                             <label for="jumlah_pertemuan_id">Jumlah Pertemuan :</label>
-                            <select name="jumlah_pertemuan_id" id="jumlah_pertemuan_id" class="form-control">
+                            <select name="jumlah_pertemuan_id" id="jumlah_pertemuan_id" class="form-control" disabled>
                                 <option value="">--Silahkan Pilih</option>
                                 <?php foreach ($jumlah_pertemuan as $jumlah_pertemuan) : ?>
-                                    <option value="<?= $jumlah_pertemuan->id ?>"><?= $jumlah_pertemuan->jumlah_pertemuan ?> (<?= $jumlah_pertemuan->nama_paket ?>) (<?= $jumlah_pertemuan->nama_program ?> ) </option>
+                                    <option value="<?= $jumlah_pertemuan->id ?>"><?= $jumlah_pertemuan->jumlah_pertemuan ?>x/perminggu</option>
                                 <?php endforeach; ?>
 
                             </select>
@@ -388,6 +388,38 @@
 <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 
 <script>
+    $('#program_belajar_ahl_id').change(function(e) {
+        e.preventDefault();
+        let program_belajar_ahl_id = $(this).val();
+
+        $.ajax({
+            url: '/daftar_ahl/getJumlahPertemuan',
+            method: 'get',
+            dataType: 'JSON',
+            data: {
+                program_belajar_ahl_id: program_belajar_ahl_id,
+            },
+            success: function(response) {
+                // console.log(response);
+                let jumlah_pertemuan = `<option value="">--Silahkan Pilih-- </option>`;
+
+                if (response.jumlah_pertemuan.length >= 1) {
+                    response.jumlah_pertemuan.forEach(function(e) {
+                        $("#jumlah_pertemuan_id").removeAttr('disabled', false);
+                        jumlah_pertemuan += `<option value="${e.id}"> ${e.jumlah_pertemuan}x / perminggu </option>`;
+                        // console.log(e.id);
+                    });
+                } else {
+                    $("#jumlah_pertemuan_id").attr('disabled', 'disabled');
+                    $("#jumlah_pertemuan_id").html(jumlah_pertemuan);
+                }
+                $("#jumlah_pertemuan_id").html(jumlah_pertemuan);
+
+            },
+        });
+    });
+
+
     $("#sendLamaran").submit(function(e) {
         e.preventDefault();
 

@@ -62,7 +62,7 @@
 
                         <div class="card-body">
                             <h5 class="card-title"><?= $title ?> <span>| Table </span></h5>
-                            <table class="table table-bordered" id="data_table">
+                            <table class="table table-bordered" id="data_table" style="text-transform: capitalize;">
                                 <thead>
                                     <tr>
                                         <th scope="col">No</th>

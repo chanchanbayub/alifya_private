@@ -696,10 +696,10 @@ class UsersController extends BaseController
                     'materi_belajar_id' => strtolower($materi_belajar_id),
                     'hari_belajar' => strtolower($hari_belajar),
                     'waktu_belajar' => strtolower($waktu_belajar),
-                    'nama_ayah' => strtolower($nama_ayah),
-                    'nama_ibu' => strtolower($nama_ibu),
-                    'pekerjaan_ayah' => strtolower($pekerjaan_ayah),
-                    'pekerjaan_ibu' => strtolower($pekerjaan_ibu),
+                    'nama_ayah' => $nama_ayah,
+                    'pekerjaan_ayah' => $pekerjaan_ayah,
+                    'nama_ibu' => $nama_ibu,
+                    'pekerjaan_ibu' => $pekerjaan_ibu,
                     'agama' => strtolower($agama),
                     'info_les' => $info_les,
                     'foto_anak' => strtolower($nama_foto),
@@ -1005,10 +1005,10 @@ class UsersController extends BaseController
                 $this->pesertaDidikAhlModel->save([
                     'ketersediaan' => strtolower($ketersediaan),
                     'info_modul' => strtolower($info_modul),
-                    'nama_ayah' => strtolower($nama_ayah),
-                    'pekerjaan_ayah' => strtolower($pekerjaan_ayah),
-                    'nama_ibu' => strtolower($nama_ibu),
-                    'pekerjaan_ibu' => strtolower($pekerjaan_ibu),
+                    'nama_ayah' => $nama_ayah,
+                    'pekerjaan_ayah' => $pekerjaan_ayah,
+                    'nama_ibu' => $nama_ibu,
+                    'pekerjaan_ibu' => $pekerjaan_ibu,
                     'agama' => strtolower($agama),
                     'usersname_instagram' => strtolower($usersname_instagram),
                     'nomor_whatsapp_orang_tua' => strtolower($nomor_whatsapp_orang_tua),
@@ -1042,6 +1042,23 @@ class UsersController extends BaseController
             }
 
             return json_encode($alert);
+        }
+    }
+
+    public function getJumlahPertemuan()
+    {
+        if ($this->request->isAJAX()) {
+
+            $program_belajar_ahl_id = $this->request->getVar('program_belajar_ahl_id');
+
+            $jumlah_pertemuan = $this->priceListModel->where(["program_belajar_ahl_id" => $program_belajar_ahl_id])->findAll();
+
+            $data = [
+                'jumlah_pertemuan' => $jumlah_pertemuan,
+
+            ];
+
+            return json_encode($data);
         }
     }
 }
