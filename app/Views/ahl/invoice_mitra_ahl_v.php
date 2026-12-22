@@ -76,7 +76,7 @@
 
                         <div class="card-body">
                             <h5 class="card-title">Rekap Invoice Mitra Bulan Tersebut <span>| Table </span></h5>
-                            <table class="table table-bordered">
+                            <table class="table table-bordered" style="text-transform: capitalize;">
                                 <thead>
                                     <tr>
                                         <th scope="col" style="text-transform: capitalize; text-align:center">No</th>
