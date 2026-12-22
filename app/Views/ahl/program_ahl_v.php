@@ -40,7 +40,6 @@
                                     <tr>
                                         <th scope="col">No</th>
                                         <th scope="col">Nama Program</th>
-                                        <th scope="col">Usia Anak</th>
                                         <th scope="col">Aksi</th>
                                     </tr>
                                 </thead>
@@ -50,7 +49,6 @@
                                         <tr>
                                             <th scope="row"><a href="#"><?= $no++ ?></a></th>
                                             <td><?= $program_ahl->nama_program ?></td>
-                                            <td><?= $program_ahl->usia_anak ?></td>
                                             <td>
                                                 <button class="btn btn-sm btn-outline-warning" id="edit" data-bs-toggle="modal" data-bs-target="#editModal" data-id="<?= $program_ahl->id ?>" type="button">
                                                     <i class="bi bi-pencil-square"></i>
@@ -95,14 +93,6 @@
                         </div>
                     </div>
 
-                    <div class="mb-3">
-                        <label for="usia_anak" class="col-form-label">Usia Anak :</label>
-                        <input type="text" name="usia_anak" id="usia_anak" class="form-control" placeholder=" 2 - 3">
-                        <div class="invalid-feedback error-usia-anak">
-                        </div>
-                    </div>
-
-
                     <div class="modal-footer">
                         <button type="button" class="btn btn-outline-danger" data-bs-dismiss="modal"><i class="bi bi-x-square"></i> Batal</button>
                         <button type="submit" class="btn btn-outline-success save"> <i class="bi bi-arrow-right"></i> Kirim</button>
@@ -131,13 +121,6 @@
                         <label for="nama_program_edit" class="col-form-label">Nama Program:</label>
                         <input type="text" name="nama_program" id="nama_program_edit" class="form-control">
                         <div class="invalid-feedback error-nama-program-edit">
-                        </div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="usia_anak_edit" class="col-form-label">Usia Anak:</label>
-                        <input type="text" name="usia_anak" id="usia_anak_edit" class="form-control">
-                        <div class="invalid-feedback error-usia-anak-edit">
                         </div>
                     </div>
 
@@ -188,7 +171,6 @@
             e.preventDefault();
 
             let nama_program = $("#nama_program").val();
-            let usia_anak = $("#usia_anak").val();
 
             $.ajax({
                 url: '/admin/program_ahl/insert',
@@ -196,7 +178,6 @@
                 dataType: 'JSON',
                 data: {
                     nama_program: nama_program,
-                    usia_anak: usia_anak,
                 },
                 beforeSend: function() {
                     $('.save').html("<span class='spinner-border spinner-border-sm' role='status' aria-hidden='true'></span>Loading...");
@@ -214,13 +195,7 @@
                             $("#nama_program").removeClass('is-invalid');
                             $(".error-nama-program").html('');
                         }
-                        if (response.error.usia_anak) {
-                            $("#usia_anak").addClass('is-invalid');
-                            $(".error-usia-anak").html(response.error.usia_anak);
-                        } else {
-                            $("#usia_anak").removeClass('is-invalid');
-                            $(".error-usia-anak").html('');
-                        }
+
                     } else {
                         Swal.fire({
                             icon: 'success',
@@ -257,7 +232,7 @@
             success: function(response) {
                 $("#id_edit").val(response.id);
                 $("#nama_program_edit").val(response.nama_program);
-                $("#usia_anak_edit").val(response.usia_anak);
+
             }
         });
     });
@@ -267,7 +242,6 @@
         e.preventDefault();
         let id = $('#id_edit').val();
         let nama_program = $('#nama_program_edit').val();
-        let usia_anak = $('#usia_anak_edit').val();
 
         $.ajax({
             url: '/admin/program_ahl/update',
@@ -295,13 +269,6 @@
                         $(".error-nama-program-edit").html('');
                     }
 
-                    if (response.error.usia_anak) {
-                        $("#usia_anak_edit").addClass('is-invalid');
-                        $(".error-usia-anak-edit").html(response.error.usia_anak);
-                    } else {
-                        $("#usia_anak_edit").removeClass('is-invalid');
-                        $(".error-usia-anak-edit").html('');
-                    }
                 } else {
                     Swal.fire({
                         icon: 'success',

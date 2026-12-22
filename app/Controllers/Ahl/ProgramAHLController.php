@@ -40,29 +40,20 @@ class ProgramAHLController extends BaseController
                         'required' => 'Nama Program Tidak Boleh Kosong!'
                     ]
                 ],
-                'usia_anak' => [
-                    'rules' => 'required',
-                    'errors' => [
-                        'required' => 'Usia Anak Tidak Boleh Kosong!'
-                    ]
-                ],
 
             ])) {
                 $alert = [
                     'error' => [
                         'nama_program' => $this->validation->getError('nama_program'),
-                        'usia_anak' => $this->validation->getError('usia_anak'),
 
                     ]
                 ];
             } else {
 
                 $nama_program = $this->request->getPost('nama_program');
-                $usia_anak = $this->request->getPost('usia_anak');
 
                 $this->programAHLModel->save([
                     'nama_program' => strtolower($nama_program),
-                    'usia_anak' => strtolower($usia_anak),
 
                 ]);
 
@@ -116,30 +107,21 @@ class ProgramAHLController extends BaseController
                         'required' => 'Nama Program Tidak Boleh Kosong!'
                     ]
                 ],
-                'usia_anak' => [
-                    'rules' => 'required',
-                    'errors' => [
-                        'required' => 'Usia Anak Tidak Boleh Kosong!'
-                    ]
-                ],
 
             ])) {
                 $alert = [
                     'error' => [
                         'nama_program' => $this->validation->getError('nama_program'),
-                        'usia_anak' => $this->validation->getError('usia_anak'),
+
                     ]
                 ];
             } else {
 
                 $id = $this->request->getPost('id');
                 $nama_program = $this->request->getPost('nama_program');
-                $usia_anak = $this->request->getPost('usia_anak');
 
                 $this->programAHLModel->update($id, [
                     'nama_program' => strtolower($nama_program),
-                    'usia_anak' => strtolower($usia_anak),
-
                 ]);
 
                 $alert = [

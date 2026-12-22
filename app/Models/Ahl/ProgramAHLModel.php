@@ -9,7 +9,7 @@ class ProgramAHLModel extends Model
     protected $table            = 'program_ahl_table';
     protected $primaryKey       = 'id';
     protected $useAutoIncrement = true;
-    protected $allowedFields    = ['nama_program', 'usia_anak'];
+    protected $allowedFields    = ['nama_program'];
 
     // Dates
     protected $useTimestamps = true;
