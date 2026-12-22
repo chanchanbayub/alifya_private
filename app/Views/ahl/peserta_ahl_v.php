@@ -338,11 +338,9 @@
 
                     <div class="mb-3">
                         <label for="jumlah_pertemuan_id">Jumlah Pertemuan :</label>
-                        <select name="jumlah_pertemuan_id" id="jumlah_pertemuan_id" class="form-select">
+                        <select name="jumlah_pertemuan_id" id="jumlah_pertemuan_id" class="form-select" disabled>
                             <option value="">--Silahkan Pilih--</option>
-                            <?php foreach ($price_list as $price_list) : ?>
-                                <option value="<?= $price_list->id ?>"><?= $price_list->jumlah_pertemuan ?></option>
-                            <?php endforeach; ?>
+
                         </select>
                         <div class="invalid-feedback error-jumlah-pertemuan">
                         </div>
@@ -505,7 +503,6 @@
             ],
         });
     });
-
 
     $(document).ready(function(e) {
         $("#edit_form").submit(function(e) {
@@ -825,6 +822,8 @@
             },
             success: function(response) {
 
+                console.log(response.jumlah_pertemuan);
+
                 $("#id_edit").val(response.peserta_ahl.id);
                 $("#foto_anak_lama").val(response.peserta_ahl.foto_anak);
                 $("#bukti_tf_lama").val(response.peserta_ahl.bukti_tf);
@@ -853,11 +852,50 @@
                 $("#tanggal_bergabung").val(response.peserta_ahl.tanggal_bergabung);
                 $("#status_peserta_id").val(response.peserta_ahl.status_peserta_id);
                 $("#program_belajar_ahl_id").val(response.peserta_ahl.program_belajar_ahl_id).trigger('change');
+
+                let jumlah_pertemuan_data = `<option value="">--Silahkan Pilih--</option>`;
+
+                response.jumlah_pertemuan.forEach(function(e) {
+                    jumlah_pertemuan_data += `<option value="${e.id}"> ${e.jumlah_pertemuan}x/ Perminggu </option>`
+                });
+
+                $("#jumlah_pertemuan_id").html(jumlah_pertemuan_data);
+
                 $("#jumlah_pertemuan_id").val(response.peserta_ahl.jumlah_pertemuan_id).trigger('change');
 
-
-
             }
+        });
+    });
+
+
+    $('#program_belajar_ahl_id').change(function(e) {
+        e.preventDefault();
+        let program_belajar_ahl_id = $(this).val();
+
+        $.ajax({
+            url: '/daftar_ahl/getJumlahPertemuan',
+            method: 'get',
+            dataType: 'JSON',
+            data: {
+                program_belajar_ahl_id: program_belajar_ahl_id,
+            },
+            success: function(response) {
+                // console.log(response);
+                let jumlah_pertemuan = `<option value="">--Silahkan Pilih-- </option>`;
+
+                if (response.jumlah_pertemuan.length >= 1) {
+                    response.jumlah_pertemuan.forEach(function(e) {
+                        $("#jumlah_pertemuan_id").removeAttr('disabled', false);
+                        jumlah_pertemuan += `<option value="${e.id}"> ${e.jumlah_pertemuan}x / perminggu </option>`;
+                        // console.log(e.id);
+                    });
+                } else {
+                    $("#jumlah_pertemuan_id").attr('disabled', 'disabled');
+                    $("#jumlah_pertemuan_id").html(jumlah_pertemuan);
+                }
+                $("#jumlah_pertemuan_id").html(jumlah_pertemuan);
+
+            },
         });
     });
 

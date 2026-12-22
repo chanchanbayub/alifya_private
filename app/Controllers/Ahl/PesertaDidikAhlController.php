@@ -401,7 +401,8 @@ class PesertaDidikAhlController extends BaseController
             $data = [
                 'peserta_ahl' => $this->pesertaDidikAhlModel->where(["id" => $id])->first(),
                 'program_ahl' => $this->programAhlModel->getProgramAHL(),
-                'pendidikan' => $this->tingkatPendidikanModel->getPendidikan()
+                'pendidikan' => $this->tingkatPendidikanModel->getPendidikan(),
+                'jumlah_pertemuan' => $this->priceListModel->findAll()
             ];
 
 
