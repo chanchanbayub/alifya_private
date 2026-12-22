@@ -36,8 +36,8 @@
 
         <div class="col-xl-8">
 
-            <div class="card">
-                <div class="card-body pt-3">
+            <div class="card" style="text-transform: capitalize;">
+                <div class=" card-body pt-3">
                     <!-- Bordered Tabs -->
                     <ul class="nav nav-tabs nav-tabs-bordered">
                         <li class="nav-item">
@@ -45,7 +45,7 @@
                         </li>
                     </ul>
                     <div class="tab-content pt-2">
-                        <h5 class="card-title">Komitmen Awal Orang Tua Orang Tua</h5>
+                        <h5 class=" card-title">Komitmen Awal Orang Tua Orang Tua</h5>
                         <div class="row">
                             <div class="col-lg-6 col-md-4 label">Apakah Mom/Pap bersedia untuk Ananda ikut berproses bersama Alifya?
                             </div>

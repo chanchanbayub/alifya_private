@@ -35,7 +35,7 @@
 
                         <div class="card-body">
                             <h5 class="card-title"><?= $title ?> <span>| Table </span></h5>
-                            <table class="table table-bordered datatable">
+                            <table class="table table-bordered datatable" style="text-transform: capitalize;">
                                 <thead>
                                     <tr>
                                         <th scope="col">No</th>

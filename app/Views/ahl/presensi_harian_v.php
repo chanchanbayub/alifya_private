@@ -23,7 +23,7 @@
 
                     <div class="card-body">
                         <h5 class="card-title"><?= $title ?> <span>| <?= tanggal_indonesia(date('Y-m-d')) ?>, <?= date_indo(date('Y-m-d')); ?> Table </span></h5>
-                        <table class="table table-bordered datatable">
+                        <table class="table table-bordered datatable" style="text-transform: capitalize;">
                             <thead>
                                 <tr>
                                     <th scope="col">No</th>
@@ -66,7 +66,7 @@
 
                     <div class="card-body">
                         <h5 class="card-title">Absensi Harian AHL <span>| <?= tanggal_indonesia(date('Y-m-d')) ?>, <?= date_indo(date('Y-m-d')); ?> Table </span></h5>
-                        <table class="table table-bordered datatable">
+                        <table class="table table-bordered datatable" style="text-transform: capitalize;">
                             <thead>
                                 <tr>
                                     <th scope="col">No</th>

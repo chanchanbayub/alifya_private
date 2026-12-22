@@ -131,7 +131,7 @@
             <div class="card recent-sales overflow-auto">
                 <div class="card-body">
                     <h5 class="card-title"><?= $title ?> <span>| <?= bulan(date('n', strtotime(date('Y-m-d'))))  ?> <?= date('Y') ?> </span></h5>
-                    <table class="table table-bordered">
+                    <table class="table table-bordered" style="text-transform: capitalize;">
                         <thead>
                             <tr>
                                 <th scope="col">No</th>
