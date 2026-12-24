@@ -174,7 +174,7 @@
     <a href="https://wa.me/${e.nomor_whatsapp}?text=Halo%20Mom%2C%20berikut%20invoice%20les%20Alifya%20Learning.%0A%0A
 Untuk%20memudahkan%20pengecekan%20mutasi%2C%20mohon%20transfer%20sesuai%20total%20nominal%20(kode%20unik).%0A%0A
 Link%20Pratinjau%20Invoice%3A%0A
-<?= base_url() ?>download_invoice_peserta_ahl/pdf/${e.id}/${response.bulan}/${response.tahun}%0A%0A
+<?= base_url() ?>download_invoice_peserta_ahl/pdf/${e.id}/${response.bulan}/${response.tahun}${e.kode_unik}%0A%0A
 Pembayaran%20melalui%3A%0A
 BNI%208112111219%0A
 a.n.%20PT%20Alifya%20Learning%20Indonesia%0A%0A

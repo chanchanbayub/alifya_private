@@ -432,7 +432,7 @@ class PdfController extends BaseController
         }
     }
 
-    public function download_invoice_peserta($mitra_pengajar_id, $peserta_didik_id, $bulan, $tahun)
+    public function download_invoice_peserta($mitra_pengajar_id, $peserta_didik_id, $bulan, $tahun, $kode_unik)
     {
         $this->mpdf->showImageErrors = true;
 
@@ -449,6 +449,8 @@ class PdfController extends BaseController
         $peserta_data = $peserta->id;
 
         $bulan = $bulan;
+
+        $kode_unik = $kode_unik;
 
         $invoice = $this->presensiModel->getPresensiWithMonth($mitra_data, $bulan, $peserta_data, $tahun);
 
@@ -467,6 +469,7 @@ class PdfController extends BaseController
         $data = [
             'invoice' =>  $invoice,
             'mitra_pengajar' => $pengajar,
+            'kode_unik' => $kode_unik,
             'peserta_didik' => $peserta_didik_data->nama_lengkap_anak,
             'harga' => $harga_perjam,
             'jumlah_pertemuan' => $jumlah_pertemuan,
