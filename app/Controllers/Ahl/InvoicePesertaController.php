@@ -66,7 +66,7 @@ class InvoicePesertaController extends BaseController
 
                 $peserta_didik = [];
 
-                $kode_unit = 1;
+                $kode_unik = 1;
 
                 foreach ($peserta_ahl as $data) {
 
@@ -78,15 +78,18 @@ class InvoicePesertaController extends BaseController
                         $lain_lain = $lain_lain->lain_lain;
                     }
 
+                    $kode_unique = $kode_unik++;
+
                     $peserta_didik[] = [
                         'id' => $data->id,
+                        'kode_unik' => $kode_unique,
                         'nama_lengkap_anak' => $data->nama_lengkap_anak,
                         'no_whatsapp' => $data->nomor_whatsapp_orang_tua,
                         'nama_program' => $data->nama_program,
                         'nomor_whatsapp' => $data->nomor_whatsapp_orang_tua,
                         'harga_paket' => $data->harga_paket,
                         'lain_lain' => $lain_lain,
-                        'total_akhir' => intval($data->harga_paket) + intval($lain_lain)
+                        'total_akhir' => intval($data->harga_paket) + intval($lain_lain) + intval($kode_unique)
                     ];
                 }
 

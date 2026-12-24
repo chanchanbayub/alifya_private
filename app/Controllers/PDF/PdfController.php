@@ -281,7 +281,7 @@ class PdfController extends BaseController
         }
     }
 
-    public function pesdik_ahl($peserta_didik_id, $bulan, $tahun)
+    public function pesdik_ahl($peserta_didik_id, $bulan, $tahun, $kode_unik)
     {
 
         $this->mpdf->showImageErrors = true;
@@ -309,6 +309,7 @@ class PdfController extends BaseController
 
             $data = [
                 'peserta_didik' =>  $peserta_didik,
+                'kode_unik' => $kode_unik,
                 'lain_lain' => $lain_lain
             ];
 

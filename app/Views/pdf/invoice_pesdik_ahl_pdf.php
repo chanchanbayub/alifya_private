@@ -83,6 +83,7 @@
                     <th scope="col">Jumlah Pertemuan /Minggu</th>
                     <th scope="col">Harga Paket</th>
                     <th scope="col">Lain-Lain</th>
+                    <th scope="col">Kode Unik</th>
 
                 </tr>
             </thead>
@@ -94,35 +95,36 @@
                     <td><?= $peserta_didik->jumlah_pertemuan ?> x per minggu</td>
                     <td>Rp. <?= number_format($peserta_didik->harga_paket)  ?></td>
                     <td>Rp. <?= number_format($lain_lain)  ?></td>
+                    <td>Rp. <?= number_format($kode_unik)  ?></td>
 
                 </tr>
                 <tr>
-                    <th colspan="4">Total Pembayaran</th>
-                    <th colspan="2">Rp. <?= number_format($peserta_didik->harga_paket + $lain_lain) ?></th>
+                    <th colspan="5">Total Pembayaran</th>
+                    <th colspan="2">Rp. <?= number_format($peserta_didik->harga_paket + $lain_lain + $kode_unik) ?></th>
 
                 </tr>
             </tbody>
             <tfoot>
                 <br>
                 <tr>
-                    <th colspan="4" style="border: 0;"></th>
+                    <th colspan="5" style="border: 0;"></th>
                     <th colspan="2" style="border: 0;">Tasikmalaya, <?= date('d F Y') ?></th>
                 </tr>
                 <tr>
-                    <th colspan="4" style="border: 0;"></th>
+                    <th colspan="5" style="border: 0;"></th>
                     <th colspan="2" style="border: 0;">Founder,</th>
                 </tr>
                 <tr>
-                    <th colspan="4" style="border: 0;"></th>
+                    <th colspan="5" style="border: 0;"></th>
                     <th colspan="2" style="border: 0;"><img src="assets/img/ttd_anisa.png" alt="" width="130" class="ttd"></th>
                 </tr>
                 <tr>
-                    <th colspan="4" style="border: 0;"></th>
+                    <th colspan="5" style="border: 0;"></th>
                     <th colspan="2" style="border: 0;">Annisa Shofaril Wahidah Y, S.Pd.</th>
                 </tr>
             </tfoot>
         </table>
-        <img src="assets/img/logo_baru.png" alt="" style="margin-left:850px; margin-top:-145px;" class="cap">
+        <img src="assets/img/logo_baru.png" alt="" style="margin-left:900px; margin-top:-145px;" class="cap">
     </div>
 </body>
 
