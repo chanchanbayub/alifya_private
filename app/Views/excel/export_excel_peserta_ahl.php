@@ -78,6 +78,9 @@ header("Content-Disposition: attachment; filename=pembukuan_peserta_ahl.xls");
                 <tr>
                     <th colspan="3" style="text-align: center;">TOTAL PEMASUKAN :</th>
                     <th style="text-align: center;"> <?= number_format($total->total_harga_paket, 0, ",", ".")   ?></th>
+                    <th style="text-align: center;"> 0</th>
+                    <th style="text-align: center;"> <?= number_format($jumlah_kode_unik, 0, ",", ".")   ?></th>
+                    <th style="text-align: center;"> <?= number_format($total_semua, 0, ",", ".")   ?></th>
 
 
                 </tr>
