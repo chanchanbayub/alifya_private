@@ -96,8 +96,9 @@
                                     <tr>
                                         <th colspan="3" style="text-align: center;">JUMLAH :</th>
                                         <th colspan="1" class="total_harga_paket" style="text-align: center;">0</th>
-                                        <th colspan="1" class="jumlah_presensi_pulang" style="text-align: center;">0</th>
                                         <th colspan="1" class="jumlah_presensi_dinas_luar" style="text-align: center;">0</th>
+                                        <th colspan="1" class="jumlah_kode_unik" style="text-align: center;">0</th>
+                                        <th colspan="3" class="total_semua" style="text-align: center;">0</th>
 
                                     </tr>
                                 </tfoot>
@@ -188,6 +189,8 @@ Terima%20kasih."
                             });
 
                             $(".total_harga_paket").html(`Rp. ${new Intl.NumberFormat().format(response.total.total_harga_paket)}`)
+                            $(".jumlah_kode_unik").html(`Rp. ${new Intl.NumberFormat().format(response.jumlah_kode_unik)}`)
+                            $(".total_semua").html(`Rp. ${new Intl.NumberFormat().format(response.total_semua)}`)
                             $(".table_invoice").html(table_invoice_data);
                         }
                     }

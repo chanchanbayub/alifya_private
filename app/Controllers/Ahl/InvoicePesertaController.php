@@ -93,11 +93,22 @@ class InvoicePesertaController extends BaseController
                     ];
                 }
 
+                $jumlah_kode_unik = 0;
+                foreach ($peserta_didik as $ps) {
+                    $jumlah_kode_unik += $ps["kode_unik"];
+                }
+
+
+                $total = $this->pesertaDidikAhlModel->getTotalInvoice();
+
+
                 $alert = [
                     'peserta_didik_ahl' => $peserta_didik,
                     'bulan' => $inputan_bulan,
                     'tahun' => $inputan_tahun,
                     'total' => $this->pesertaDidikAhlModel->getTotalInvoice(),
+                    'jumlah_kode_unik' => intval($jumlah_kode_unik),
+                    'total_semua' => $total->total_harga_paket + $jumlah_kode_unik
                 ];
             }
             return json_encode($alert);
