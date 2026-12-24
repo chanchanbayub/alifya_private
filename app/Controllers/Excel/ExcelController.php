@@ -386,6 +386,8 @@ class ExcelController extends BaseController
 
         $peserta_didik = [];
 
+        $kode_unik = 1;
+
         foreach ($peserta_ahl as $data) {
 
             $lain_lain = $this->lainLainPesertaAhlModel->where(["peserta_didik_ahl_id" => $data->id])->where(["bulan" => $inputan_bulan])->where(["tahun" => $inputan_tahun])->get()->getRowObject();
@@ -396,13 +398,16 @@ class ExcelController extends BaseController
                 $lain_lain = $lain_lain->lain_lain;
             }
 
+            $kode_unique = $kode_unik++;
+
             $peserta_didik[] = [
                 'id' => $data->id,
                 'nama_lengkap_anak' => $data->nama_lengkap_anak,
                 'nama_program' => $data->nama_program,
                 'harga_paket' => $data->harga_paket,
                 'lain_lain' => $lain_lain,
-                'total_akhir' => intval($data->harga_paket) + intval($lain_lain)
+                'kode_unik' => $kode_unique,
+                'total_akhir' => intval($data->harga_paket) + intval($lain_lain) + $kode_unique
             ];
         }
 

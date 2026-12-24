@@ -56,6 +56,7 @@ header("Content-Disposition: attachment; filename=pembukuan_peserta_ahl.xls");
                     <th scope="col" style="text-transform: capitalize; text-align:center">Nama Program</th>
                     <th scope="col" style="text-transform: capitalize; text-align:center">Harga Paket</th>
                     <th scope="col" style="text-transform: capitalize; text-align:center">Lain-Lain</th>
+                    <th scope="col" style="text-transform: capitalize; text-align:center">Kode Unik</th>
                     <th scope="col" style="text-transform: capitalize; text-align:center">Total Akhir</th>
                 </tr>
             </thead>
@@ -68,6 +69,7 @@ header("Content-Disposition: attachment; filename=pembukuan_peserta_ahl.xls");
                         <td scope="col" style="text-transform: capitalize; text-align:center"><?= $upah["nama_program"] ?></td>
                         <td scope="col" style="text-transform: capitalize; text-align:center"> <?= number_format($upah["harga_paket"], 0, ",", ".")   ?></td>
                         <td scope="col" style="text-transform: capitalize; text-align:center"><?= number_format($upah["lain_lain"], 0, ",", ".")  ?></td>
+                        <td scope="col" style="text-transform: capitalize; text-align:center"><?= number_format($upah["kode_unik"], 0, ",", ".")  ?></td>
                         <td scope="col" style="text-transform: capitalize; text-align:center; font-weight: bold"><?= number_format($upah["total_akhir"], 0, ",", ".") ?></td>
                     </tr>
                 <?php endforeach; ?>
