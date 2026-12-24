@@ -321,7 +321,7 @@ class PdfController extends BaseController
         }
     }
 
-    public function download_invoice_peserta_ahl($peserta_didik_id, $bulan, $tahun)
+    public function download_invoice_peserta_ahl($peserta_didik_id, $bulan, $tahun, $kode_unik)
     {
 
         $this->mpdf->showImageErrors = true;
@@ -332,6 +332,8 @@ class PdfController extends BaseController
         $lain_lain_peserta = $this->lainLainAhlModel->where(["peserta_didik_ahl_id" => $peserta])->where(["bulan" => $bulan])->where(["tahun" => $tahun])->first();
 
         $lain_lain = intval($lain_lain_peserta["lain_lain"]);
+
+        $kode_unik = $kode_unik;
 
         $peserta_didik = $this->pesertaDidikAhlModel->getProfil($peserta);
 
@@ -349,7 +351,8 @@ class PdfController extends BaseController
 
             $data = [
                 'peserta_didik' =>  $peserta_didik,
-                'lain_lain' => $lain_lain
+                'lain_lain' => $lain_lain,
+                'kode_unik' => $kode_unik,
             ];
 
             $html = view('pdf/invoice_pesdik_ahl_pdf', $data);
