@@ -166,35 +166,45 @@
             <tfoot>
 
                 <tr>
-                    <th colspan="2">Jumlah Pertemuan</th>
+                    <td colspan="2">Jumlah Pertemuan</td>
                     <?php if ($harga != null) : ?>
-                        <th>Rp. <?= number_format($total * $harga->harga) ?> </th>
+                        <td>Rp. <?= number_format($total * $harga->harga) ?> </td>
                     <?php else : ?>
-                        <th>Rp.0 </th>
+                        <td>Rp.0 </td>
                     <?php endif; ?>
                 </tr>
                 <tr>
-                    <th colspan="2">Media Belajar</th>
+                    <td colspan="2">Media Belajar</td>
                     <?php if ($harga != null) : ?>
-                        <th>Rp. <?= number_format($harga->harga_media) ?> </th>
+                        <td>Rp. <?= number_format($harga->harga_media) ?> </td>
                     <?php else : ?>
-                        <th>Rp.0 </th>
+                        <td>Rp.0 </td>
                     <?php endif; ?>
                 </tr>
                 <tr>
-                    <th colspan="2">Lain-Lain</th>
+                    <td colspan="2">Lain-Lain</td>
                     <?php if ($harga != null) : ?>
-                        <th>Rp. <?= number_format($harga->lain_lain) ?> </th>
+                        <td>Rp. <?= number_format($harga->lain_lain) ?> </td>
                     <?php else : ?>
-                        <th>Rp.0 </th>
+                        <td>Rp.0 </td>
                     <?php endif; ?>
                 </tr>
+
                 <tr>
-                    <th colspan="2">Total Pembayaran</th>
-                    <?php if ($harga != null) : ?>
-                        <th>Rp. <?= number_format($total * $harga->harga + $harga->harga_media + $harga->lain_lain) ?></th>
+                    <td colspan="2">Kode Unik</td>
+                    <?php if ($kode_unik != null) : ?>
+                        <td>Rp. <?= number_format($kode_unik) ?> </td>
                     <?php else : ?>
-                        <th>Rp.0 </th>
+                        <td>Rp.0 </td>
+                    <?php endif; ?>
+                </tr>
+
+                <tr>
+                    <th style="background-color: yellow;" colspan="2">Total Pembayaran</th>
+                    <?php if ($harga != null) : ?>
+                        <th style="background-color: yellow;">Rp. <?= number_format($total * $harga->harga + $harga->harga_media + $harga->lain_lain + $kode_unik) ?></th>
+                    <?php else : ?>
+                        <th style="background-color: yellow;">Rp.0 </th>
                     <?php endif; ?>
                 </tr>
                 <tr>

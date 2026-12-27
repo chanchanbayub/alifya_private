@@ -61,7 +61,7 @@ class PdfController extends BaseController
         $this->kelompokBelajarModel = new KelompokBelajarModel();
     }
 
-    public function invoice_peserta_didik($mitra_pengajar_id, $peserta_didik_id, $bulan, $tahun)
+    public function invoice_peserta_didik($mitra_pengajar_id, $peserta_didik_id, $bulan, $tahun, $kode_unik)
     {
         $this->mpdf->showImageErrors = true;
 
@@ -85,6 +85,7 @@ class PdfController extends BaseController
 
         $harga_perjam = $this->hargaModel->getHargaPerbulanPeserta($peserta_data, $bulan, $tahun);
 
+        $kode_unik = $kode_unik;
         // dd($harga_perjam);
 
         $total = count($invoice);
@@ -97,6 +98,7 @@ class PdfController extends BaseController
             'invoice' =>  $invoice,
             'mitra_pengajar' => $pengajar,
             'peserta_didik' => $peserta_didik_data->nama_lengkap_anak,
+            'kode_unik' => $kode_unik,
             'harga' => $harga_perjam,
             'jumlah_pertemuan' => $jumlah_pertemuan,
             'total' => $total,
@@ -435,7 +437,7 @@ class PdfController extends BaseController
         }
     }
 
-    public function download_invoice_peserta($mitra_pengajar_id, $peserta_didik_id, $bulan, $tahun)
+    public function download_invoice_peserta($mitra_pengajar_id, $peserta_didik_id, $bulan, $tahun, $kode_unik)
     {
         $this->mpdf->showImageErrors = true;
 
@@ -464,6 +466,8 @@ class PdfController extends BaseController
 
         $total = count($invoice);
 
+        $kode_unik = $kode_unik;
+
         $peserta_didik_data = $this->muridModel->where(["id" => $peserta_data])->get()->getRowObject();
 
         $jumlah_pertemuan = count($invoice);
@@ -474,6 +478,7 @@ class PdfController extends BaseController
             'peserta_didik' => $peserta_didik_data->nama_lengkap_anak,
             'harga' => $harga_perjam,
             'jumlah_pertemuan' => $jumlah_pertemuan,
+            'kode_unik' => $kode_unik,
             'total' => $total,
         ];
 
