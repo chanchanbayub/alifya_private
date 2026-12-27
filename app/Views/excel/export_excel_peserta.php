@@ -59,6 +59,7 @@ header("Content-Disposition: attachment; filename=pembukuan_peserta_didik.xls");
                     <th scope="col" style="text-transform: capitalize; text-align:center">Jumlah Upah</th>
                     <th scope="col" style="text-transform: capitalize; text-align:center">Media Belajar</th>
                     <th scope="col" style="text-transform: capitalize; text-align:center">Lain-Lain</th>
+                    <th scope="col" style="text-transform: capitalize; text-align:center">Kode Unik</th>
                     <th scope="col" style="text-transform: capitalize; text-align:center">Total Akhir</th>
                     <th colspan="2" scope="col" style="text-transform: capitalize; text-align:center">Aksi</th>
                 </tr>
@@ -75,6 +76,7 @@ header("Content-Disposition: attachment; filename=pembukuan_peserta_didik.xls");
                         <td scope="col" style="text-transform: capitalize; text-align:center"><?= number_format($presensi["jumlah_upah"], 0, ",", ".") ?></td>
                         <td scope="col" style="text-transform: capitalize; text-align:center"><?= number_format($presensi["media_belajar"], 0, ",", ".") ?></td>
                         <td scope="col" style="text-transform: capitalize; text-align:center"><?= number_format($presensi["lain_lain"], 0, ",", ".") ?></td>
+                        <td scope="col" style="text-transform: capitalize; text-align:center"><?= number_format($presensi["kode_unik"], 0, ",", ".") ?></td>
                         <td scope="col" style="text-transform: capitalize; text-align:center; font-weight: bold"><?= number_format($presensi["total_akhir"], 0, ",", ".") ?></td>
                         <td></td>
                         <td></td>

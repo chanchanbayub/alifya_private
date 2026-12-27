@@ -199,6 +199,7 @@ class ExcelController extends BaseController
         $peserta_didik = $this->kelompokBelajarModel->getKelompokBelajar();
 
         $data_presensi = [];
+        $kode_unik = 1;
         foreach ($peserta_didik as $data_anak) {
 
             $presensi_data = $this->presensiModel->getInvoicePerAnak($data_anak->peserta_didik_id, $inputan_bulan, $inputan_tahun);
@@ -232,6 +233,8 @@ class ExcelController extends BaseController
                     $total_presensi  = $data_peserta->total_presensi;
                 }
 
+                $kode_unique = $kode_unik++;
+
                 $data_presensi[] = [
                     'id' => $data_peserta->id,
                     'mitra_pengajar_id' => $data_anak->mitra_pengajar_id,
@@ -243,11 +246,16 @@ class ExcelController extends BaseController
                     'jumlah_upah' => intval($harga) * intval($total_presensi),
                     'media_belajar' => intval($harga_media),
                     'lain_lain' => intval($lain_lain),
-                    'total_akhir' => intval($total_presensi) * intval($harga) + intval($harga_media) + intval($lain_lain)
+                    'kode_unik' => intval($kode_unique),
+                    'total_akhir' => intval($total_presensi) * intval($harga) + intval($harga_media) + intval($lain_lain) + intval($kode_unique)
                 ];
             }
         }
 
+        $jumlah_kode_unik = 0;
+        foreach ($data_presensi as $ps) {
+            $jumlah_kode_unik += $ps["kode_unik"];
+        }
 
 
         $total_data = $this->presensiModel->sumTotalAnak($inputan_bulan, $inputan_tahun);
@@ -287,7 +295,7 @@ class ExcelController extends BaseController
             $total_presensi_perbulan = intval($total_data->total_presensi_perbulan);
         }
 
-        $total_pemasukan = intval($total_bayar) + intval($total_media) + intval($total_lain_lain);
+        $total_pemasukan = intval($total_bayar) + intval($total_media) + intval($total_lain_lain) + intval($jumlah_kode_unik);
 
 
         $data = [
