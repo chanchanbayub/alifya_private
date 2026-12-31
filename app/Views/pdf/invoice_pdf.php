@@ -36,7 +36,7 @@
             position: absolute;
             left: 0px;
             top: 0px;
-            width: 200;
+            width: 150;
             z-index: -1;
         }
 
@@ -234,7 +234,7 @@
                 </tr>
             </tfoot>
         </table>
-        <img src="assets/img/logo_baru.png" alt="stempel" style="margin-left:780px; margin-top:-150px;" class="cap">
+        <img src="assets/img/logo_baru.png" alt="stempel" style="margin-left:790px; margin-top:-130px;" class="cap">
     </div>
 
 </body>
