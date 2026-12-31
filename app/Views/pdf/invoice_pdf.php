@@ -52,7 +52,7 @@
 <body>
     <div class="container">
         <div class="logo">
-            <img src="assets/img/logo.png" id="logo_center" width="100" alt="logo">
+            <img src="assets/img/logo_baru.png" id="logo_center" width="100" alt="logo">
         </div>
         <!-- <hr> -->
         <table id="pengantar">
@@ -234,7 +234,7 @@
                 </tr>
             </tfoot>
         </table>
-        <img src="assets/img/cap.png" alt="stempel" style="margin-left:780px; margin-top:-150px;" class="cap">
+        <img src="assets/img/logo_baru.png" alt="stempel" style="margin-left:780px; margin-top:-150px;" class="cap">
     </div>
 
 </body>
