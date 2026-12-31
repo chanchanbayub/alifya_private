@@ -234,7 +234,7 @@
                 </tr>
             </tfoot>
         </table>
-        <img src="assets/img/logo_baru.png" alt="stempel" style="margin-left:790px; margin-top:-130px;" class="cap">
+        <img src="assets/img/logo_baru.png" alt="stempel" style="margin-left:810px; margin-top:-130px;" class="cap">
     </div>
 
 </body>
